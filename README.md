@@ -32,6 +32,10 @@ MATLAB with **Robotics System Toolbox**, **Simulink**, and **Simscape Multibody*
 
 ## Run it
 
+Place the `indy-ros2` folder (for example `indy-ros2-jazzy-indyDCP3`) next to the
+scripts in the repo root, or edit the `indyRos2Dir` variable at the top of
+`helperDesignImpedanceControl.m` if yours lives elsewhere.
+
 ```matlab
 % From the repo root, in MATLAB:
 helperDesignImpedanceControl      % imports robot, designs & demonstrates the controller

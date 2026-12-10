@@ -3,8 +3,14 @@ clear
 clear allopttype
 close all
 
-addpath("C:\Users\adekoyoa\Videos\Dissertation Projects\neuromekaScrewDr\indy-ros2-jazzy-indyDCP3")
-addpath("C:\Users\adekoyoa\Videos\Dissertation Projects\neuromekaScrewDr")
+% Location of the Neuromeka indy-ros2 folder (installed separately, not
+% bundled with this repo). By default it is expected next to this script;
+% edit this one line if yours lives elsewhere.
+scriptDir = fileparts(mfilename('fullpath'));
+indyRos2Dir = fullfile(scriptDir, 'indy-ros2-jazzy-indyDCP3');
+
+addpath(indyRos2Dir)
+addpath(scriptDir)
 
 diary(['Output_',datestr(now,'mm-dd-yy','local'),'_at_',...
     datestr(now,'hh_MM_ss','local'),'.txt'])
@@ -13,13 +19,16 @@ optType = "Impedance Demonstration"; % RB for Reliabiity-Based
 optimization_started(optType)
 tic
 
-base = "C:\Users\adekoyoa\Videos\Dissertation Projects\neuromekaScrewDr\indy-ros2-jazzy-indyDCP3";
+base = indyRos2Dir;
 urdfFile = fullfile(base,"indy_description","urdf_files","indyrp2_v2.urdf");
 
+% Mesh URI prefix baked into the indy-ros2 URDF (not a local path): the URDF
+% references meshes with this prefix, and it is rewritten below to a
+% relative path so the imported robot finds the mesh files.
+urdfMeshPrefix = "file:///home/user/indy-ros2/install/indy_description/share/indy_description/meshes/";
+
 txt = fileread(urdfFile);
-txt = replace(txt, ...
-    "file:///home/user/indy-ros2/install/indy_description/share/indy_description/meshes/", ...
-    "../meshes/");
+txt = replace(txt, urdfMeshPrefix, "../meshes/");
 
 robotFile = fullfile(base,"indy_description","urdf_files","indyrp2_v2_fixed.urdf");
 fid = fopen(robotFile,'w');
